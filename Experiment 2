@@ -4,7 +4,6 @@ class Rectangle
 {
   private:
   int L,B;
-
   public:
   void Getinfo()
   {
