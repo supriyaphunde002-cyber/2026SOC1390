@@ -1,0 +1,96 @@
+
+#include <iostream>
+using namespace std;
+
+// Multiple Inheritance
+class PersonalDetails
+{
+public:
+    string name;
+
+    void getPersonal()
+    {
+        cout << "Enter name: ";
+        cin >> name;
+    }
+};
+
+class SalaryDetails
+{
+public:
+    float salary;
+
+    void getSalary()
+    {
+        cout << "Enter salary: ";
+        cin >> salary;
+    }
+};
+
+class Employee : public PersonalDetails, public SalaryDetails
+{
+public:
+    void display()
+    {
+        cout << "Employee Name: " << name << endl;
+        cout << "Salary: " << salary << endl;
+    }
+};
+
+// Hierarchical Inheritance
+class Shape
+{
+public:
+    void show()
+    {
+        cout << "Calculating Area" << endl;
+    }
+};
+
+class Circle : public Shape
+{
+public:
+    float radius;
+
+    void area()
+    {
+        radius = 5;
+        cout << "Area of Circle: "
+             << 3.14 * radius * radius << endl;
+    }
+};
+
+class Rectangle : public Shape
+{
+public:
+    int length = 10, breadth = 5;
+
+    void area()
+    {
+        cout << "Area of Rectangle: "
+             << length * breadth << endl;
+    }
+};
+
+int main()
+{
+    Employee e;
+
+    cout << "Multiple Inheritance" << endl;
+    e.getPersonal();
+    e.getSalary();
+    e.display();
+
+    cout << "\nHierarchical Inheritance" << endl;
+
+    Circle c;
+    Rectangle r;
+
+    c.show();
+    c.area();
+
+    r.show();
+    r.area();
+
+    return 0;
+}
