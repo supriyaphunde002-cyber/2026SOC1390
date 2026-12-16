@@ -1,0 +1,64 @@
+
+#include <iostream>
+using namespace std;
+
+// Hybrid Inheritance using Virtual Base Class
+class Person
+{
+public:
+    void display()
+    {
+        cout << "This is Person class" << endl;
+    }
+};
+
+class Student : virtual public Person
+{
+};
+
+class Employee : virtual public Person
+{
+};
+
+class Intern : public Student, public Employee
+{
+};
+
+// Ambiguity Resolution
+class A
+{
+public:
+    void show()
+    {
+        cout << "Class A" << endl;
+    }
+};
+
+class B
+{
+public:
+    void show()
+    {
+        cout << "Class B" << endl;
+    }
+};
+
+class C : public A, public B
+{
+};
+
+int main()
+{
+    cout << "Hybrid Inheritance" << endl;
+
+    Intern i;
+    i.display();
+
+    cout << "\nAmbiguity Resolution" << endl;
+
+    C obj;
+    obj.A::show();
+    obj.B::show();
+
+    return 0;
+}
