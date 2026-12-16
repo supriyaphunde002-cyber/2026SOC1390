@@ -1,0 +1,45 @@
+
+#include <iostream>
+using namespace std;
+
+// Abstract Class
+class Shape
+{
+public:
+    virtual void area() = 0;
+};
+
+// Derived Class
+class Rectangle : public Shape
+{
+    int length, breadth;
+
+public:
+    void setData(int length, int breadth)
+    {
+        this->length = length;
+        this->breadth = breadth;
+    }
+
+    void area()
+    {
+        cout << "Area of Rectangle: "
+             << length * breadth << endl;
+    }
+};
+
+int main()
+{
+    Rectangle r;
+
+    // Pointer to Object
+    Rectangle *ptr = &r;
+
+    // Using this pointer
+    ptr->setData(10, 5);
+
+    // Calling function using object pointer
+    ptr->area();
+
+    return 0;
+}
